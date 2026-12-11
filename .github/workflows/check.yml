@@ -1,0 +1,23 @@
+name: WeMaps checks
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: windows-2022
+    steps:
+      - uses: actions/checkout@v4
+      - name: Shared storage and map checks
+        shell: pwsh
+        run: ./Test.ps1
+      - name: Build native app
+        shell: pwsh
+        run: ./Build.ps1
+      - name: Offscreen UI checks
+        shell: pwsh
+        run: |
+          ./Test-UI.ps1
+          ./Test-Window.ps1
+      - name: Update and rollback checks
+        shell: pwsh
+        run: ./Test-Updates.ps1

@@ -1,0 +1,8 @@
+work/
+dist/
+*.exe
+*.pdb
+*.log
+.superpowers/
+WeSuite/
+*.user

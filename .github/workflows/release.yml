@@ -1,0 +1,45 @@
+name: WeMaps packages
+on:
+  release:
+    types: [published]
+permissions:
+  contents: write
+concurrency:
+  group: release-${{ github.event.release.id }}
+  cancel-in-progress: false
+jobs:
+  release:
+    if: ${{ !github.event.release.prerelease && !github.event.release.draft }}
+    runs-on: windows-2022
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.release.tag_name }}
+          fetch-depth: 0
+      - name: Verify main ancestry
+        shell: pwsh
+        run: |
+          git fetch origin main
+          if ($LASTEXITCODE -ne 0) { throw 'Could not fetch main' }
+          git merge-base --is-ancestor HEAD origin/main
+          if ($LASTEXITCODE -ne 0) { throw 'Release tags must belong to main history' }
+      - name: Verify shared storage and map model
+        shell: pwsh
+        run: ./Test.ps1
+      - name: Build packages
+        shell: pwsh
+        env:
+          WEMAPS_RELEASE_NAME: ${{ github.event.release.name }}
+        run: ./Package.ps1 -ReleaseName $env:WEMAPS_RELEASE_NAME
+      - name: Verify updater package and rollback
+        shell: pwsh
+        run: ./Test-Updates.ps1 -CandidatePath ./dist/WeMaps.exe
+      - name: Upload packages
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+          WEMAPS_TAG: ${{ github.event.release.tag_name }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          gh release upload $env:WEMAPS_TAG ./dist/WeMaps-Setup.zip ./dist/WeMaps-portable.zip ./dist/WeMaps-update.zip ./dist/SHA256SUMS.txt --clobber
+          if ($LASTEXITCODE -ne 0) { throw 'Release asset upload failed' }
