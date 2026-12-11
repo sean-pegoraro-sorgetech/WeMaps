@@ -25,6 +25,13 @@ class CoreTests {
    map.Nodes.First(n=>n.Id==child.Id).Collapsed=true;Check(map.Visible().Count()==2,"collapsed descendants hidden");
    map.Remove(child.Id);Check(map.Nodes.Count==1,"subtree removed without dangling parents");
    Throws(()=>map.Remove(map.RootId),"root cannot be deleted");
+   var tree=MapDocument.Create("Layout");var branch=tree.Insert(tree.RootId,false,"First");var next=tree.Insert(branch.Id,true,"Next");var leaf=tree.Insert(branch.Id,false,"Leaf");
+   Check(next.ParentId==tree.RootId&&leaf.ParentId==branch.Id,"keyboard insertion distinguishes siblings and children");
+   Check(tree.BranchSide(next)==tree.BranchSide(branch),"sibling keeps the same side of the central topic");
+   for(int i=0;i<12;i++)tree.Insert(i%2==0?branch.Id:next.Id,false,"Idea "+i);
+   tree.Arrange(n=>180,n=>54);
+   Check(!tree.Nodes.Any(aNode=>tree.Nodes.Any(bNode=>aNode.Id!=bNode.Id&&aNode.X<bNode.X+180&&aNode.X+180>bNode.X&&aNode.Y<bNode.Y+54&&aNode.Y+54>bNode.Y)),"subtree layout stays collision-free with growing branches");
+   var position=tree.Nodes.Select(n=>n.X+":"+n.Y).ToArray();tree.Arrange(n=>180,n=>54);Check(position.SequenceEqual(tree.Nodes.Select(n=>n.X+":"+n.Y)),"layout is stable when content has not changed");
    var m=a.Write("maps",map.Id,map,0);Check(b.Read<MapDocument>("maps",map.Id).Value.Title=="My map","map persisted independently");
    var backupPath=Path.Combine(root,"maps",map.Id+".wedata");map.Title="Next";a.Write("maps",map.Id,map,m.Revision);File.WriteAllText(backupPath,"interrupted file");
    Check(b.Read<MapDocument>("maps",map.Id).Value.Title=="My map","corrupt current record recovers committed backup");

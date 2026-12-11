@@ -6,7 +6,9 @@ Run WeMaps.exe and choose an installation folder or portable mode.
 The shared workspace defaults to %LOCALAPPDATA%\WeSuite and can be selected in setup.
 It contains profile/, notes/, maps/, shared/ and apps/. Either app works alone.
 
-Tab adds a child, Enter adds a sibling, F2 or double-click edits text.
+Write directly in a topic. The + beside it or Tab creates a branch. Enter finishes
+the idea and starts a sibling; Ctrl+Enter just finishes. F2, double-click or typing
+on a selected topic edits it in place. Escape cancels an unfinished idea.
 Shift+Enter inserts a line while editing. Drag nodes and branches to move them;
 drop a branch on another node to reparent it. Mouse wheel zooms; drag empty space
 to pan. Ctrl+Z/Ctrl+Y undo and redo map changes. Ctrl+F searches.
@@ -27,4 +29,4 @@ the version. Updates check in the background, verify the package and preserve da
 The sidebar version checks manually; the info button shows release notes.
 Offline use continues if GitHub is unavailable.
 
-This is the initial development build. No stable release is published by packaging.
+This is a development build. No stable release is published by packaging.

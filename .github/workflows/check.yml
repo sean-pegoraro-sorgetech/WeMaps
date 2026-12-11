@@ -18,6 +18,9 @@ jobs:
         run: |
           ./Test-UI.ps1
           ./Test-Window.ps1
+      - name: Isolated map creation and interaction checks
+        shell: pwsh
+        run: ./Test-Interaction.ps1
       - name: Update and rollback checks
         shell: pwsh
         run: ./Test-Updates.ps1

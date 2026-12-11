@@ -23,11 +23,23 @@ a separately selected folder. Uninstalling WeMaps keeps the shared data.
 
 ## Editing maps
 
-- **Tab** adds a child; **Enter** adds a sibling; **F2** or double-click edits.
-- **Enter** saves text; **Shift+Enter** inserts a line; **Escape** cancels an edit.
+- Write directly in the central topic when creating a map.
+- The **+ beside a topic** creates a branch; **Tab** does the same while writing.
+- **Enter** commits the current idea and starts a sibling (a first branch from the
+  central topic). **Ctrl+Enter** finishes without starting another idea.
+- **F2**, double-click, or typing on a selected topic edits it in place.
+- **Shift+Enter** inserts a line; **Escape** cancels an edit and removes an empty
+  unfinished branch. Click elsewhere to finish editing.
+- Branches arrange around their measured subtree sizes. The viewport pans only
+  when the current idea would leave the visible area.
 - Drag a node to move its branch. Drop it on another node to change its parent.
+- Manual positions are preserved when editing. **Map actions → Arrange branches**
+  returns the map to automatic spacing.
 - Drag empty space to pan; use the wheel to zoom around the pointer.
-- Collapse branches, change branch colors, search, fit the map and export a PNG.
+- Collapse branches with the small control below a topic. Search supports Enter
+  to move to the next result, and explicitly reports when there are no matches.
+- Topic actions stay beside the selection. Map-wide actions are in the title bar;
+  zoom and undo/redo stay at the bottom. Unavailable history actions are disabled.
 - Paste/drop images, complete nodes, and undo/redo map layout and local edits.
 - Rename, pin and drag maps in the collapsible, resizable sidebar.
 - **Ctrl+Alt+M** shows WeMaps. Nota retains its double-right-Ctrl shortcut.
@@ -112,9 +124,10 @@ On Windows with .NET Framework 4.8:
 ./Test-UI.ps1
 ./Test-Window.ps1
 ./Test-Updates.ps1
+./Test-Interaction.ps1
 ./Test-Native.ps1
 ./Test-Restart.ps1
-./Package.ps1 -ReleaseName 0.1.0
+./Package.ps1 -ReleaseName 0.2.0
 ```
 
 The compiler and WPF references come from Windows' framework installation. The app

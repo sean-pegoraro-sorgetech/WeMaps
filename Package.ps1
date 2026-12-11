@@ -1,4 +1,4 @@
-param([string]$ReleaseName='0.1.0',[string]$Destination='')
+param([string]$ReleaseName='0.2.0',[string]$Destination='')
 $ErrorActionPreference='Stop'
 if(!$Destination){$Destination=Join-Path $PSScriptRoot 'dist'}
 New-Item -ItemType Directory -Force $Destination | Out-Null

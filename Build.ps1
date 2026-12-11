@@ -1,4 +1,4 @@
-param([string]$ReleaseName='0.1.0',[string]$OutputPath='')
+param([string]$ReleaseName='0.2.0',[string]$OutputPath='')
 $ErrorActionPreference='Stop'
 if($ReleaseName -notmatch '^(?:WeMaps\s+)?v?(\d{1,5})\.(\d{1,5})\.(\d{1,5})$'){throw 'Use a release name such as 0.1.0'}
 $version=($Matches[1],$Matches[2],$Matches[3],'0') -join '.'
